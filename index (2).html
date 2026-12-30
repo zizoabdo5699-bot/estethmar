@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>مبادئ الاستثمار - شرح صوتي</title>
+
+<style>
+:root{
+  --bg:#080d1a; --bg2:#101a33; --card:rgba(255,255,255,.07); --card2:rgba(255,255,255,.11);
+  --line:rgba(255,255,255,.14); --txt:#eef3ff; --dim:#9fb0d0;
+  --acc:#3ddad7; --acc2:#2b7cff; --gold:#ffd166; --good:#43d17c; --bad:#ff6b6b;
+  --r:20px; --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,"Cairo",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 520px at 85% -10%, rgba(43,124,255,.35), transparent 60%),
+    radial-gradient(700px 480px at 5% 8%, rgba(61,218,215,.22), transparent 60%),
+    linear-gradient(180deg,#080d1a 0%, #0c1327 45%, #080d1a 100%);
+  color:var(--txt); min-height:100vh; -webkit-font-smoothing:antialiased;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+#app{max-width:620px;margin:0 auto;padding:14px 14px 96px}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 20px;border-radius:18px;background:var(--card2);border:1px solid var(--line);font-size:17px;font-weight:700;transition:transform .09s ease, background .2s, box-shadow .2s}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:linear-gradient(135deg,var(--acc2),#7a5cff);border-color:transparent;box-shadow:0 8px 22px rgba(43,124,255,.35)}
+.btn.ghost{background:rgba(255,255,255,.04)}
+.btn.big{width:100%;min-height:64px;font-size:19px;border-radius:22px}
+.top{display:flex;align-items:center;gap:12px;margin:6px 0 16px}
+.top h1{font-size:20px;margin:0;line-height:1.35;font-weight:800}
+.top .sub{font-size:13px;color:var(--dim);margin-top:4px}
+.icobtn{width:48px;height:48px;min-height:48px;padding:0;border-radius:16px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:20px}
+.icobtn:active{transform:scale(.93)}
+.ring{position:relative;width:64px;height:64px;flex:0 0 64px}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.lesson{display:flex;gap:12px;align-items:center;padding:14px;margin-bottom:12px;transition:transform .12s ease, background .2s;position:relative;overflow:hidden}
+.lesson:active{transform:scale(.985)}
+.lesson .num{flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:16px;background:linear-gradient(135deg,rgba(61,218,215,.25),rgba(43,124,255,.25));border:1px solid var(--line)}
+.lesson .ttl{flex:1;min-width:0}
+.lesson .ttl b{display:block;font-size:16px;line-height:1.4;font-weight:800}
+.lesson .meta{font-size:12px;color:var(--dim);margin-top:4px;display:flex;gap:10px;flex-wrap:wrap}
+.lesson .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
+.lesson .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .4s ease}
+.lesson.locked{opacity:.5}
+.lesson .chev{font-size:18px;color:var(--dim)}
+.secttl{display:flex;align-items:center;gap:10px;margin:22px 4px 12px;font-size:15px;color:var(--dim);font-weight:700}
+.secttl:before{content:"";flex:0 0 4px;height:18px;border-radius:9px;background:linear-gradient(var(--acc),var(--acc2))}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 16px}
+.tab{min-height:64px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .1s, background .2s}
+.tab span{font-size:20px}
+.tab:active{transform:scale(.95)}
+.tab.on{background:linear-gradient(135deg,rgba(61,218,215,.28),rgba(43,124,255,.3));border-color:rgba(61,218,215,.6);box-shadow:0 8px 20px rgba(43,124,255,.25)}
+.player{padding:16px;margin-bottom:14px}
+.prow{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px}
+.pbtn{width:64px;height:64px;min-height:64px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);font-size:22px;transition:transform .1s}
+.pbtn:active{transform:scale(.92)}
+.pbtn.main{width:84px;height:84px;min-height:84px;font-size:32px;background:linear-gradient(135deg,var(--acc2),#7a5cff);border-color:transparent;box-shadow:0 10px 26px rgba(43,124,255,.4)}
+.pskip{position:relative;font-size:12px;font-weight:800}
+.pskip b{font-size:20px;display:block;line-height:1}
+.sliderwrap{position:relative;padding:18px 0 6px}
+input[type=range]{-webkit-appearance:none;width:100%;height:26px;background:transparent;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:rgba(255,255,255,.16)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;margin-top:-8px;box-shadow:0 2px 8px rgba(0,0,0,.5);border:3px solid var(--acc2)}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:rgba(255,255,255,.16)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:3px solid var(--acc2);border-radius:50%;background:#fff}
+.marks{position:absolute;left:0;right:0;top:2px;height:16px;pointer-events:none}
+.mark{position:absolute;transform:translateX(-50%);top:0;text-align:center}
+.mark i{display:block;width:2px;height:10px;background:var(--gold);border-radius:2px;margin:0 auto;opacity:.85}
+.times{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13px;font-weight:700;white-space:nowrap}
+.chip.on{background:linear-gradient(135deg,rgba(255,209,102,.3),rgba(255,209,102,.12));border-color:rgba(255,209,102,.6)}
+.speeds{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.sp{min-height:40px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:14px;font-weight:800}
+.sp.on{background:linear-gradient(135deg,rgba(61,218,215,.3),rgba(43,124,255,.3));border-color:rgba(61,218,215,.6)}
+.reading{padding:16px;margin-bottom:14px;max-height:46vh;overflow:auto;scroll-behavior:smooth}
+.sent{display:block;font-size:17px;line-height:2;color:rgba(238,243,255,.55);padding:6px 10px;border-radius:12px;transition:background .25s, color .25s}
+.sent.pt{color:rgba(238,243,255,.78);font-weight:700;margin-top:6px}
+.sent.on{background:linear-gradient(135deg,rgba(61,218,215,.22),rgba(43,124,255,.18));color:#fff;font-weight:700;box-shadow:inset 0 0 0 1px rgba(61,218,215,.35)}
+.chars{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:10px 16px;margin-bottom:14px}
+.chars svg{height:72px;width:auto;display:block}
+.chars .mouth{transition:transform .18s ease}
+.chars.speaking .mouth{animation:talk .42s infinite alternate}
+@keyframes talk{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.chars.hidden{display:none}
+.summcard{padding:16px;margin-bottom:12px;transition:transform .1s}
+.summcard:active{transform:scale(.99)}
+.summcard h4{margin:0;font-size:16px;font-weight:800;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.summcard p{margin:10px 0 0;font-size:15px;line-height:1.9;color:var(--dim);display:none}
+.summcard.open p{display:block}
+.summcard .spk{font-size:18px}
+.qa{padding:14px 16px;margin-bottom:12px}
+.qa .q{font-size:16px;font-weight:800;line-height:1.7;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.qa .a{margin-top:10px;font-size:15px;line-height:1.9;color:var(--acc);display:none}
+.qa.open .a{display:block}
+.quiz{padding:18px}
+.quiz .qtext{font-size:18px;font-weight:800;line-height:1.8;margin:6px 0 16px}
+.opt{width:100%;min-height:62px;margin-bottom:10px;border-radius:16px;background:var(--card2);border:1px solid var(--line);font-size:16px;font-weight:700;text-align:right;padding:12px 16px;display:flex;gap:10px;align-items:center;transition:transform .1s, background .2s, border-color .2s}
+.opt:active{transform:scale(.98)}
+.opt .k{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.1);font-weight:800;font-size:15px}
+.opt.good{background:rgba(67,209,124,.22);border-color:rgba(67,209,124,.7)}
+.opt.bad{background:rgba(255,107,107,.2);border-color:rgba(255,107,107,.7)}
+.opt[disabled]{opacity:.9}
+.qprog{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:16px}
+.qprog i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.result{text-align:center;padding:26px 18px}
+.result .big{font-size:52px;font-weight:900;line-height:1}
+.result .stars{font-size:40px;letter-spacing:6px;margin:12px 0}
+.note{font-size:13px;color:var(--dim);line-height:1.8;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px dashed var(--line);margin-bottom:14px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,26px);background:#1a2544;border:1px solid var(--line);color:#fff;padding:12px 18px;border-radius:16px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.skeleton{height:76px;border-radius:var(--r);background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05));background-size:200% 100%;animation:sk 1.2s infinite;margin-bottom:12px}
+@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+.badge{font-size:11px;padding:3px 9px;border-radius:99px;background:rgba(255,209,102,.18);border:1px solid rgba(255,209,102,.4);color:var(--gold);font-weight:800}
+@media (max-width:360px){.tab{font-size:11px}.top h1{font-size:18px}}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+window.__CONTENT__={"meta": {"title": "مبادئ الاستثمار", "subtitle": "المراجعة النهائية - الفرقة الثالثة إدارة", "source": "الملفان المرفقان فقط: مراجعة نهائية بابل شيت (8 صفحات) + المراجعة النهائية (16 صفحة)", "version": 1}, "lessons": [{"id": "l1", "ready": true, "title": "البورصة المصرية: النشأة والشكل القانوني", "from": "الملف الأول - أسئلة المراجعة 1-13", "points": [{"label": "الوضع القانوني والملكية", "text": ["البورصة المصرية هي بورصة الأوراق المالية الوحيدة المعتمدة في مصر.", "ومن الناحية القانونية، تعد البورصة المصرية شخصية اعتبارية عامة.", "وملكية البورصة المصرية هي ملك للدولة.", "ورغم أن البورصة ملك للحكومة، فإنها تدار كشركة خاصة."]}, {"label": "الأسهم والسندات المتداولة", "text": ["الأسهم المتداولة في البورصة المصرية هي العادية والممتازة.", "والسندات المتداولة في البورصة تشمل الحكومية وسندات الشركات.", "ويتولى تداول الأوراق المالية لحساب العميل شركة الوساطة أو العضو."]}, {"label": "تاريخ البورصة", "text": ["أنشئت بورصة الإسكندرية رسميًا في عام ١٨٨٨.", "وتأسست بورصة القاهرة في عام ١٩٠٣."]}, {"label": "المستثمر الأجنبي والضرائب", "text": ["يُعامل المستثمر الأجنبي في البورصة المصرية مثل المستثمر المصري.", "والشركات الأعضاء الأجنبية في البورصة تعامل مثل الشركات المصرية.", "ولا توجد أي ضرائب على العائد على الأسهم أو على الأرباح الرأسمالية."]}, {"label": "المؤشر", "text": ["المؤشر هو قيمة عددية لقياس التغيرات في الأسواق."]}], "summary": [{"h": "البورصة المصرية", "p": "بورصة الأوراق المالية الوحيدة المعتمدة في مصر، شخصية اعتبارية عامة، ملك للدولة، وتدار كشركة خاصة."}, {"h": "المتداول", "p": "الأسهم: العادية والممتازة. السندات: الحكومية وسندات الشركات. التداول لحساب العميل يتولاه شركة الوساطة أو العضو."}, {"h": "التاريخ", "p": "بورصة الإسكندرية ١٨٨٨، وبورصة القاهرة ١٩٠٣."}, {"h": "المستثمر الأجنبي", "p": "يعامل مثل المستثمر المصري، والشركات الأعضاء الأجنبية تعامل مثل المصرية، ولا ضرائب على العائد أو الأرباح الرأسمالية."}, {"h": "المؤشر", "p": "قيمة عددية لقياس التغيرات في الأسواق."}], "qa": [{"q": "البورصة المصرية هي بورصة الأوراق المالية ...... في مصر.", "a": "الوحيدة المعتمدة"}, {"q": "من الناحية القانونية، تعد البورصة المصرية:", "a": "شخصية اعتبارية عامة"}, {"q": "ملكية البورصة المصرية:", "a": "ملك للدولة"}, {"q": "رغم أن البورصة ملك للحكومة، فإنها:", "a": "تدار كشركة خاصة"}, {"q": "الأسهم المتداولة في البورصة المصرية هي:", "a": "العادية والممتازة"}, {"q": "السندات المتداولة في البورصة تشمل:", "a": "الحكومية وسندات الشركات"}, {"q": "من يتولى تداول الأوراق المالية لحساب العميل؟", "a": "شركة الوساطة أو العضو"}, {"q": "أنشئت بورصة الإسكندرية رسميًا في عام:", "a": "١٨٨٨"}, {"q": "تأسست بورصة القاهرة في عام:", "a": "١٩٠٣"}, {"q": "يُعامل المستثمر الأجنبي في البورصة المصرية:", "a": "مثل المستثمر المصري"}, {"q": "الشركات الأعضاء الأجنبية في البورصة تعامل:", "a": "مثل الشركات المصرية"}, {"q": "الضرائب المفروضة على العائد على الأسهم أو على الأرباح الرأسمالية:", "a": "لا يوجد أي ضرائب"}, {"q": "المؤشر هو قيمة عددية لقياس:", "a": "التغيرات في الأسواق"}], "quiz": [{"type": "mcq", "q": "البورصة المصرية هي بورصة الأوراق المالية ...... في مصر.", "options": ["الأحدث إنشاءً", "المخصصة للأسهم", "غير الرسمية", "الوحيدة المعتمدة"], "answer": 3}, {"type": "mcq", "q": "من الناحية القانونية، تعد البورصة المصرية:", "options": ["شركة مساهمة", "جمعية أهلية", "شخصية اعتبارية عامة", "مؤسسة دولية"], "answer": 2}, {"type": "mcq", "q": "ملكية البورصة المصرية:", "options": ["ملك للبنوك", "ملك للدولة", "ملك للشركات المقيدة", "ملك للمستثمرين"], "answer": 1}, {"type": "mcq", "q": "رغم أن البورصة ملك للحكومة، فإنها:", "options": ["تتبع البنك المركزي", "تدار ككيان حكومي", "تدار بقرار وزاري", "تدار كشركة خاصة"], "answer": 3}, {"type": "mcq", "q": "الأسهم المتداولة في البورصة المصرية هي:", "options": ["العادية فقط", "الممتازة فقط", "العادية والممتازة", "أسهم الخزينة"], "answer": 2}, {"type": "mcq", "q": "السندات المتداولة في البورصة تشمل:", "options": ["الحكومية فقط", "سندات الشركات فقط", "سندات البنوك المركزية", "الحكومية وسندات الشركات"], "answer": 3}, {"type": "mcq", "q": "من يتولى تداول الأوراق المالية لحساب العميل؟", "options": ["شركة الوساطة أو العضو", "البورصة نفسها", "البنك المركزي", "الهيئة الرقابية"], "answer": 0}, {"type": "mcq", "q": "أنشئت بورصة الإسكندرية رسميًا في عام:", "options": ["١٩٠٣", "١٨٨٨", "١٩٢٠", "١٩٤٠"], "answer": 1}, {"type": "mcq", "q": "تأسست بورصة القاهرة في عام:", "options": ["١٨٨٨", "١٩٢٠", "١٩٤٠", "١٩٠٣"], "answer": 3}, {"type": "mcq", "q": "يُعامل المستثمر الأجنبي في البورصة المصرية:", "options": ["مثل المستثمر المصري", "بقيود إضافية", "بضرائب أعلى", "يُمنع من التداول"], "answer": 0}, {"type": "mcq", "q": "الشركات الأعضاء الأجنبية في البورصة تعامل:", "options": ["معاملة خاصة", "مثل الشركات المصرية", "برسوم إضافية", "بعدم القبول"], "answer": 1}, {"type": "mcq", "q": "الضرائب المفروضة على العائد على الأسهم أو على الأرباح الرأسمالية:", "options": ["ضريبة واحدة", "ضريبتان", "لا يوجد أي ضرائب", "ضريبة سنوية"], "answer": 2}, {"type": "mcq", "q": "المؤشر هو قيمة عددية لقياس:", "options": ["التغيرات في الأسواق", "حجم التداول اليومي", "عدد الشركات المفيدة", "أرباح الشركات"], "answer": 0}]}, {"id": "l2", "ready": false, "title": "مؤشرات البورصة المصرية", "from": "الملف الأول - أسئلة المراجعة 14-23"}, {"id": "l3", "ready": false, "title": "أساسيات الاستثمار: المفهوم والأهداف والأنواع", "from": "الملف الأول - أسئلة المراجعة 1-16 (قسم الاستثمار)"}, {"id": "l4", "ready": false, "title": "محددات الاستثمار والاستثمار الأجنبي", "from": "الملف الأول - أسئلة المراجعة 17-39"}, {"id": "l5", "ready": false, "title": "الأوراق المالية والأسهم والسندات", "from": "الملف الأول - أسئلة المراجعة 40-54"}, {"id": "l6", "ready": false, "title": "التحليل المالي والنسب المالية", "from": "الملف الأول - أسئلة المحاضرات 1-21"}, {"id": "l7", "ready": false, "title": "السندات والاستثمار", "from": "الملف الأول - أسئلة المحاضرات 22-29"}, {"id": "l8", "ready": false, "title": "صح وخطأ: الاستثمار", "from": "الملف الأول - صح وخطأ 1-43"}, {"id": "l9", "ready": false, "title": "صح وخطأ: المحاضرات", "from": "الملف الأول - صح وخطأ 1-55"}, {"id": "l10", "ready": false, "title": "بحث: معوقات الاستثمار الأجنبي المباشر في مصر والتوصيات", "from": "الملف التاني - سؤال البحث الأول"}, {"id": "l11", "ready": false, "title": "بحث: كفاءة الأسواق المالية", "from": "الملف التاني - سؤال البحث الثاني"}, {"id": "l12", "ready": false, "title": "مقالي: الاستثمار وأنواعه ومحدداته", "from": "الملف التاني - الأسئلة المقالية"}, {"id": "l13", "ready": false, "title": "مقالي: مخاطر الاستثمار ودورة حياة المنتج", "from": "الملف التاني - الأسئلة المقالية"}, {"id": "l14", "ready": false, "title": "الاستثمار الأجنبي المباشر: صوره وأهدافه ومحدداته", "from": "الملف التاني - الأسئلة المقالية"}, {"id": "l15", "ready": false, "title": "كفاءة سوق المال والأسواق المالية", "from": "الملف التاني - الأسئلة المقالية"}, {"id": "l16", "ready": false, "title": "الأوراق المالية والمناخ الاستثماري والمحفظة", "from": "الملف التاني - الأسئلة المقالية"}, {"id": "l17", "ready": false, "title": "سوق الأوراق المالية: الخصائص والأطراف والعوامل", "from": "الملف التاني - الأسئلة المقالية"}, {"id": "l18", "ready": false, "title": "الجزء العملي: معدلات الربحية والمخاطرة", "from": "الملف التاني - الجزء العملي"}]};
+/* تطبيق مبادئ الاستثمار - شرح صوتي
+   المحتوى في content.json (منفصل عن الكود) */
+const LS_KEY = 'estethmar_progress_v1';
+const $ = (s, r = document) => r.querySelector(s);
+const app = $('#app');
+
+let DATA = null;
+let PROG = loadProg();
+
+function loadProg() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY)) || { lessons: {} }; }
+  catch (e) { return { lessons: {} }; }
+}
+function saveProg() { try { localStorage.setItem(LS_KEY, JSON.stringify(PROG)); } catch (e) {} }
+function lp(id) {
+  if (!PROG.lessons[id]) PROG.lessons[id] = { pos: 0, listened: 0, quiz: null };
+  return PROG.lessons[id];
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2200);
+}
+function mmss(sec) {
+  sec = Math.max(0, Math.round(sec));
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return m + ':' + String(s).padStart(2, '0');
+}
+const AR_NUM = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+function ar(n) { return String(n).replace(/\d/g, d => AR_NUM[+d]); }
+
+/* ---------- الصوت ---------- */
+const TTS = {
+  voices: [],
+  ready: false,
+  init() {
+    if (!('speechSynthesis' in window)) return;
+    const load = () => {
+      const v = speechSynthesis.getVoices() || [];
+      if (v.length) { TTS.voices = v; TTS.ready = true; }
+    };
+    load();
+    speechSynthesis.onvoiceschanged = load;
+    setTimeout(load, 400); setTimeout(load, 1500);
+  },
+  pick() {
+    const ar = TTS.voices.filter(v => /^ar/i.test(v.lang));
+    if (!ar.length) return null;
+    return ar.find(v => /ar-EG|ar_EG/i.test(v.lang)) || ar.find(v => /ar-SA/i.test(v.lang)) || ar[0];
+  },
+  hasArabic() { return !!TTS.pick(); }
+};
+TTS.init();
+
+class Player {
+  constructor(lesson, onTick) {
+    this.lesson = lesson;
+    this.onTick = onTick || (() => {});
+    this.sents = [];
+    this.pointAt = {};
+    (lesson.points || []).forEach((p, pi) => {
+      this.pointAt[this.sents.length] = pi;
+      this.sents.push({ t: 'النقطة ' + ar(pi + 1) + ': ' + p.label, pt: true, pi });
+      (p.text || []).forEach(txt => this.sents.push({ t: txt, pt: false, pi }));
+    });
+    this.dur = this.sents.map(s => Math.max(1.1, s.t.split(/\s+/).length / 2.6));
+    this.total = this.dur.reduce((a, b) => a + b, 0);
+    this.i = 0; this.rate = 1; this.playing = false; this.ended = false;
+    this.u = null;
+  }
+  startAt(i) { const p = lp(this.lesson.id); this.i = Math.min(Math.max(0, i || p.pos || 0), this.sents.length - 1); }
+  el(i) { return this.dur.slice(0, i).reduce((a, b) => a + b, 0) / this.rate; }
+  speak() {
+    if (!('speechSynthesis' in window)) { toast('المتصفح ده مش بيدعم الصوت'); return; }
+    if (!TTS.hasArabic()) { toast('مفيش صوت عربي على الجهاز. نزّل صوت عربي من إعدادات الجهاز.'); return; }
+    speechSynthesis.cancel();
+    const s = this.sents[this.i];
+    if (!s) return;
+    const u = new SpeechSynthesisUtterance(s.t);
+    const v = TTS.pick(); if (v) u.voice = v;
+    u.lang = v ? v.lang : 'ar-EG';
+    u.rate = this.rate;
+    u.pitch = 1;
+    u.onstart = () => { this.playing = true; this.emit(); };
+    u.onend = () => {
+      if (!this.playing) return;
+      if (this.i < this.sents.length - 1) { this.i++; this.speak(); }
+      else { this.playing = false; this.ended = true; this.emit(); }
+    };
+    u.onerror = (e) => {
+      if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
+      this.playing = false; this.emit();
+    };
+    this.u = u;
+    this.playing = true;
+    speechSynthesis.speak(u);
+    this.emit();
+  }
+  toggle() {
+    if (this.playing) { this.playing = false; speechSynthesis.cancel(); this.emit(); }
+    else { if (this.ended) { this.i = 0; this.ended = false; } this.speak(); }
+  }
+  seek(i) {
+    const was = this.playing;
+    this.i = Math.min(Math.max(0, i), this.sents.length - 1);
+    this.ended = false;
+    speechSynthesis.cancel();
+    if (was) this.speak(); else this.emit();
+    this.persist();
+  }
+  skip(sec) {
+    let target = this.i, acc = 0;
+    if (sec > 0) { while (target < this.sents.length - 1 && acc < sec) { acc += this.dur[target] / this.rate; target++; } }
+    else { while (target > 0 && acc < -sec) { target--; acc += this.dur[target] / this.rate; } }
+    this.seek(target);
+  }
+  setRate(r) { this.rate = r; if (this.playing) { speechSynthesis.cancel(); this.speak(); } else this.emit(); }
+  stop() { this.playing = false; try { speechSynthesis.cancel(); } catch (e) {} }
+  persist() {
+    const p = lp(this.lesson.id);
+    p.pos = this.i;
+    p.listened = Math.max(p.listened || 0, Math.min(1, (this.i + 1) / this.sents.length));
+    saveProg();
+  }
+  emit() { this.persist(); this.onTick(this); }
+}
+
+/* ---------- الحسابات ---------- */
+function lessonPct(l) {
+  const p = PROG.lessons[l.id]; if (!p) return 0;
+  const listen = Math.min(1, p.listened || 0) * 0.5;
+  let quiz = 0;
+  if (p.quiz && p.quiz.best != null) quiz = (p.quiz.best / Math.max(1, p.quiz.total)) * 0.5;
+  return Math.round((listen + quiz) * 100);
+}
+function overallPct() {
+  const ready = DATA.lessons.filter(l => l.ready);
+  if (!ready.length) return 0;
+  return Math.round(ready.reduce((a, l) => a + lessonPct(l), 0) / ready.length);
+}
+function starsFor(best, total) {
+  const r = best / Math.max(1, total);
+  if (r >= 0.9) return 3; if (r >= 0.7) return 2; if (r >= 0.5) return 1; return 0;
+}
+
+/* ---------- واجهة: الرئيسية ---------- */
+function ring(pct) {
+  const R = 26, C = 2 * Math.PI * R;
+  return `<div class="ring"><svg width="64" height="64" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="${R}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="7"/>
+    <circle cx="32" cy="32" r="${R}" fill="none" stroke="url(#gr)" stroke-width="7" stroke-linecap="round"
+      stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct / 100)}"/>
+    <defs><linearGradient id="gr"><stop offset="0" stop-color="#3ddad7"/><stop offset="1" stop-color="#2b7cff"/></linearGradient></defs>
+  </svg><div class="pct">${ar(pct)}٪</div></div>`;
+}
+function homeView() {
+  const total = DATA.lessons.length;
+  const ready = DATA.lessons.filter(l => l.ready).length;
+  app.innerHTML = `
+    <div class="top">
+      ${ring(overallPct())}
+      <div style="flex:1">
+        <h1>${esc(DATA.meta.title)}</h1>
+        <div class="sub">${esc(DATA.meta.subtitle)} · ${ar(ready)} من ${ar(total)} درس جاهز</div>
+      </div>
+    </div>
+    <div class="secttl">الدروس</div>
+    <div id="list">
+      ${DATA.lessons.map((l, i) => {
+        const pct = lessonPct(l), st = PROG.lessons[l.id];
+        const stars = st && st.quiz ? starsFor(st.quiz.best, st.quiz.total) : 0;
+        return `<div class="card lesson ${l.ready ? '' : 'locked'}" data-id="${l.id}">
+          <div class="num">${ar(i + 1)}</div>
+          <div class="ttl">
+            <b>${esc(l.title)}</b>
+            <div class="meta">
+              ${l.ready ? `<span>${ar(pct)}٪</span><span>${stars ? '★'.repeat(stars) : ''}</span>` : '<span class="badge">قيد الإعداد</span>'}
+            </div>
+            ${l.ready ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ''}
+          </div>
+          <div class="chev">${l.ready ? '‹' : '🔒'}</div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="note">المحتوى كله من الملفين المرفقين بس. المحتوى في ملف <b>content.json</b> منفصل عن الكود، تقدر تعدّل فيه وتضيف دروس.</div>`;
+  app.querySelectorAll('.lesson').forEach(el => el.addEventListener('click', () => {
+    const l = DATA.lessons.find(x => x.id === el.dataset.id);
+    if (!l.ready) { toast('الدرس ده لسه قيد الإعداد'); return; }
+    location.hash = '#/lesson/' + l.id;
+  }));
+}
+
+/* ---------- الشخصيات ---------- */
+function charsHTML() {
+  return `<div class="chars" id="chars">
+    <svg viewBox="0 0 120 140" aria-label="المعلم">
+      <ellipse cx="60" cy="128" rx="34" ry="7" fill="rgba(0,0,0,.35)"/>
+      <path d="M34 126v-26a26 26 0 0 1 52 0v26z" fill="#2b7cff"/>
+      <circle cx="60" cy="62" r="30" fill="#ffd9b8"/>
+      <path d="M30 58a30 30 0 0 1 60 0c0 4-4 2-6-2-4-8-14-12-24-12s-20 4-24 12c-2 4-6 6-6 2z" fill="#2a3550"/>
+      <circle cx="49" cy="62" r="3.4" fill="#22304a"/><circle cx="71" cy="62" r="3.4" fill="#22304a"/>
+      <ellipse class="mouth" cx="60" cy="76" rx="8" ry="5" fill="#a8402f" style="transform-origin:60px 76px"/>
+      <path d="M40 112h40l-6 14H46z" fill="#e9eefc"/>
+      <path d="M52 96h16l-3 12h-10z" fill="#ffd9b8"/>
+      <circle cx="60" cy="44" r="3" fill="#3ddad7"/>
+    </svg>
+    <svg viewBox="0 0 120 140" aria-label="الطالب">
+      <ellipse cx="60" cy="128" rx="32" ry="6" fill="rgba(0,0,0,.35)"/>
+      <path d="M36 126v-24a24 24 0 0 1 48 0v24z" fill="#3ddad7"/>
+      <circle cx="60" cy="64" r="27" fill="#ffd9b8"/>
+      <path d="M33 60a27 27 0 0 1 54 0c0 6-5 1-7-3-4-7-12-10-20-10s-16 3-20 10c-2 4-7 9-7 3z" fill="#3a2a20"/>
+      <circle cx="50" cy="64" r="3.2" fill="#22304a"/><circle cx="70" cy="64" r="3.2" fill="#22304a"/>
+      <path d="M54 76q6 5 12 0" stroke="#a8402f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <rect x="46" y="96" width="28" height="18" rx="4" fill="#ffd166"/>
+    </svg>
+  </div>`;
+}
+
+/* ---------- واجهة: الدرس ---------- */
+let P = null, TABS = { tab: 'audio' }, QUIZ = null;
+
+function lessonView(id) {
+  const l = DATA.lessons.find(x => x.id === id);
+  if (!l || !l.ready) { location.hash = '#/'; return; }
+  if (P && P.lesson.id !== l.id) { P.stop(); P = null; }
+  if (!P) { P = new Player(l, renderPlayerBits); P.startAt(); }
+  if (QUIZ && QUIZ.lid !== l.id) QUIZ = null;
+  app.innerHTML = `
+    <div class="top">
+      <button class="icobtn" id="back" aria-label="رجوع">›</button>
+      <div style="flex:1"><h1>${esc(l.title)}</h1><div class="sub">${esc(l.from || '')}</div></div>
+      <button class="icobtn" id="eye" aria-label="الشخصيات">🎭</button>
+    </div>
+    <div class="tabs">
+      <button class="tab" data-tab="audio"><span>🎧</span>الشرح</button>
+      <button class="tab" data-tab="sum"><span>📌</span>الملخص</button>
+      <button class="tab" data-tab="qa"><span>❓</span>سؤال وجواب</button>
+      <button class="tab" data-tab="quiz"><span>🏆</span>اختبار</button>
+    </div>
+    <div id="tabbody"></div>`;
+  $('#back').onclick = () => { P && P.stop(); location.hash = '#/'; };
+  $('#eye').onclick = () => { const c = $('#chars'); if (c) c.classList.toggle('hidden'); };
+  app.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+    TABS.tab = b.dataset.tab;
+    if (TABS.tab !== 'audio' && P.playing) { P.playing = false; speechSynthesis.cancel(); }
+    renderTab(l);
+  });
+  renderTab(l);
+}
+
+function renderTab(l) {
+  app.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === TABS.tab));
+  const body = $('#tabbody');
+  if (TABS.tab === 'audio') body.innerHTML = audioHTML(l);
+  else if (TABS.tab === 'sum') body.innerHTML = sumHTML(l);
+  else if (TABS.tab === 'qa') body.innerHTML = qaHTML(l);
+  else body.innerHTML = quizHTML(l);
+  if (TABS.tab === 'audio') wireAudio(l);
+  else if (TABS.tab === 'sum') wireSum(l);
+  else if (TABS.tab === 'qa') wireQa(l);
+  else wireQuiz(l);
+}
+
+function audioHTML(l) {
+  const total = P.total / P.rate;
+  const marks = Object.keys(P.pointAt).map(k => {
+    const i = +k, pct = (P.el(i) / (P.total / P.rate)) * 100;
+    return `<span class="mark" style="left:${pct}%"><i></i></span>`;
+  }).join('');
+  const chips = (l.points || []).map((p, i) => `<button class="chip" data-i="${i}">${ar(i + 1)}. ${esc(p.label)}</button>`).join('');
+  const sents = P.sents.map((s, i) => `<span class="sent ${s.pt ? 'pt' : ''}" data-i="${i}">${esc(s.t)}</span>`).join('');
+  return `
+    ${charsHTML()}
+    <div class="card player">
+      <div class="prow">
+        <button class="pbtn pskip" id="b10" aria-label="رجوع 10 ثواني"><b>10</b>⏪</button>
+        <button class="pbtn main" id="play" aria-label="تشغيل">▶</button>
+        <button class="pbtn pskip" id="f10" aria-label="تقديم 10 ثواني"><b>10</b>⏩</button>
+      </div>
+      <div class="sliderwrap">
+        <div class="marks">${marks}</div>
+        <input type="range" id="slider" min="0" max="${P.sents.length - 1}" step="1" value="${P.i}">
+        <div class="times"><span id="tleft">${mmss(total)}</span><span id="tel">0:00</span></div>
+      </div>
+      <div class="chips">${chips}</div>
+      <div class="speeds">
+        ${[0.75, 1, 1.25, 1.5].map(r => `<button class="sp ${r === P.rate ? 'on' : ''}" data-r="${r}">${r}×</button>`).join('')}
+      </div>
+    </div>
+    <div class="card reading" id="reading">${sents}</div>`;
+}
+
+function renderPlayerBits(p) {
+  const play = $('#play'); if (!play) return;
+  play.textContent = p.playing ? '❚❚' : '▶';
+  const sl = $('#slider'); if (sl) sl.value = p.i;
+  const tel = $('#tel'); if (tel) tel.textContent = mmss(p.el(p.i));
+  const tl = $('#tleft'); if (tl) tl.textContent = mmss(p.total / p.rate);
+  const rd = $('#reading');
+  if (rd) {
+    rd.querySelectorAll('.sent.on').forEach(e => e.classList.remove('on'));
+    const cur = rd.querySelector(`.sent[data-i="${p.i}"]`);
+    if (cur) {
+      cur.classList.add('on');
+      const top = cur.offsetTop - rd.clientHeight / 2 + cur.clientHeight / 2;
+      rd.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+  }
+  app.querySelectorAll('.chip').forEach(c => {
+    const i = +c.dataset.i;
+    const first = P.sents.findIndex(s => s.pi === i && s.pt);
+    c.classList.toggle('on', P.sents[p.i] && P.sents[p.i].pi === i);
+    if (!c.dataset.wired) { c.dataset.wired = '1'; }
+  });
+  const ch = $('#chars'); if (ch) ch.classList.toggle('speaking', p.playing);
+}
+
+function wireAudio(l) {
+  $('#play').onclick = () => P.toggle();
+  $('#b10').onclick = () => P.skip(-10);
+  $('#f10').onclick = () => P.skip(10);
+  $('#slider').oninput = (e) => { P.seek(+e.target.value); };
+  app.querySelectorAll('.sp').forEach(b => b.onclick = () => {
+    P.setRate(parseFloat(b.dataset.r));
+    app.querySelectorAll('.sp').forEach(x => x.classList.toggle('on', x === b));
+  });
+  app.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    const pi = +c.dataset.i;
+    const idx = P.sents.findIndex(s => s.pt && s.pi === pi);
+    if (idx >= 0) P.seek(idx);
+  });
+  $('#reading').querySelectorAll('.sent').forEach(s => s.onclick = () => P.seek(+s.dataset.i));
+  renderPlayerBits(P);
+}
+
+function sumHTML(l) {
+  return (l.summary || []).map((s, i) => `
+    <div class="card summcard" data-i="${i}">
+      <h4>${esc(s.h)}<span class="spk">🔊</span></h4>
+      <p>${esc(s.p)}</p>
+    </div>`).join('') + `<div class="note">اضغط على أي كارت يفتح، وزر 🔊 يقراه بالصوت.</div>`;
+}
+function wireSum(l) {
+  app.querySelectorAll('.summcard').forEach(c => {
+    const i = +c.dataset.i;
+    c.onclick = (e) => {
+      if (e.target.classList.contains('spk')) {
+        const s = l.summary[i];
+        if (!TTS.hasArabic()) { toast('مفيش صوت عربي على الجهاز'); return; }
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(s.h + '. ' + s.p);
+        const v = TTS.pick(); if (v) { u.voice = v; u.lang = v.lang; }
+        u.rate = 1; speechSynthesis.speak(u);
+        return;
+      }
+      c.classList.toggle('open');
+    };
+  });
+}
+
+function qaHTML(l) {
+  return (l.qa || []).map((x, i) => `
+    <div class="card qa" data-i="${i}">
+      <div class="q"><span>${esc(x.q)}</span><span class="spk">⌄</span></div>
+      <div class="a">${esc(x.a)}</div>
+    </div>`).join('');
+}
+function wireQa(l) {
+  app.querySelectorAll('.qa').forEach(c => c.onclick = () => c.classList.toggle('open'));
+}
+
+function quizHTML(l) {
+  if (!QUIZ || QUIZ.lid !== l.id) QUIZ = { lid: l.id, i: 0, score: 0, done: false, wrong: [] };
+  const q = l.quiz[QUIZ.i];
+  if (QUIZ.done) {
+    const total = l.quiz.length, best = QUIZ.score;
+    const st = starsFor(best, total);
+    const p = lp(l.id);
+    const prev = p.quiz ? p.quiz.best : -1;
+    if (best > prev) { p.quiz = { best, total }; saveProg(); }
+    return `<div class="card result">
+      <div class="big">${ar(best)} / ${ar(total)}</div>
+      <div class="stars">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</div>
+      <p style="color:var(--dim)">${st === 3 ? 'ممتاز! خلصت الدرس' : st >= 2 ? 'كويس، جرّب تحسن النتيجة' : 'راجع الدرس وجرب تاني'}</p>
+      <button class="btn big primary" id="again">جرب تاني</button>
+      <div style="height:10px"></div>
+      <button class="btn big ghost" id="backhome">رجوع للدروس</button>
+    </div>`;
+  }
+  const pct = Math.round((QUIZ.i / total) * 100);
+  return `<div class="card quiz">
+    <div class="qprog"><i style="width:${pct}%"></i></div>
+    <div style="font-size:12px;color:var(--dim)">سؤال ${ar(QUIZ.i + 1)} من ${ar(total)}</div>
+    <div class="qtext">${esc(q.q)}</div>
+    ${q.options.map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${'أبجد'[k] || (k + 1)}</span><span>${esc(o)}</span></button>`).join('')}
+  </div>`;
+}
+function wireQuiz(l) {
+  const body = $('#tabbody');
+  if (QUIZ.done) {
+    $('#again').onclick = () => { QUIZ = { lid: l.id, i: 0, score: 0, done: false }; renderTab(l); };
+    $('#backhome').onclick = () => { location.hash = '#/'; };
+    return;
+  }
+  const q = l.quiz[QUIZ.i];
+  body.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    const k = +b.dataset.k;
+    body.querySelectorAll('.opt').forEach(x => x.disabled = true);
+    if (k === q.answer) { b.classList.add('good'); QUIZ.score++; }
+    else { b.classList.add('bad'); body.querySelectorAll('.opt')[q.answer].classList.add('good'); }
+    setTimeout(() => {
+      QUIZ.i++;
+      if (QUIZ.i >= l.quiz.length) { QUIZ.done = true; }
+      renderTab(l);
+    }, 850);
+  });
+}
+
+/* ---------- التوجيه ---------- */
+function route() {
+  const h = location.hash || '#/';
+  if (h.startsWith('#/lesson/')) lessonView(h.split('/')[2]);
+  else { if (P) { P.stop(); P = null; } homeView(); }
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('visibilitychange', () => { if (document.hidden && P && P.playing) { P.playing = false; speechSynthesis.cancel(); renderPlayerBits(P); } });
+window.addEventListener('beforeunload', () => { if (P) P.stop(); });
+
+app.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
+(window.__CONTENT__ ? Promise.resolve(window.__CONTENT__) : fetch('content.json').then(r => r.json())).then(d => {
+  DATA = d;
+  route();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}).catch(e => {
+  app.innerHTML = '<div class="note">مش قادر أحمّل المحتوى. افتح الصفحة تاني.</div>';
+});
+
+</script>
+</body>
+</html>
