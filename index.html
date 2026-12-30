@@ -502,9 +502,10 @@ function wireQa(l) {
 
 function quizHTML(l) {
   if (!QUIZ || QUIZ.lid !== l.id) QUIZ = { lid: l.id, i: 0, score: 0, done: false, wrong: [] };
+  const total = l.quiz.length;
   const q = l.quiz[QUIZ.i];
   if (QUIZ.done) {
-    const total = l.quiz.length, best = QUIZ.score;
+    const best = QUIZ.score;
     const st = starsFor(best, total);
     const p = lp(l.id);
     const prev = p.quiz ? p.quiz.best : -1;
