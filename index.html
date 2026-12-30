@@ -86,7 +86,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:3px solid var(
 .sent.pt{color:rgba(238,243,255,.78);font-weight:700;margin-top:6px}
 .sent.on{background:linear-gradient(135deg,rgba(61,218,215,.22),rgba(43,124,255,.18));color:#fff;font-weight:700;box-shadow:inset 0 0 0 1px rgba(61,218,215,.35)}
 .chars{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:10px 16px;margin-bottom:14px}
-.chars svg{height:88px;width:auto;display:block}
+.chars svg{height:72px;width:auto;display:block}
 .chars .mouth{transition:transform .18s ease}
 .chars.speaking .mouth{animation:talk .42s infinite alternate}
 @keyframes talk{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
@@ -411,7 +411,7 @@ function audioHTML(l) {
       <div class="sliderwrap">
         <div class="marks">${marks}</div>
         <input type="range" id="slider" min="0" max="${P.sents.length - 1}" step="1" value="${P.i}">
-        <div class="times"><span id="tel">0:00</span><span id="tleft">-${mmss(total)}</span></div>
+        <div class="times"><span id="tleft">${mmss(total)}</span><span id="tel">0:00</span></div>
       </div>
       <div class="chips">${chips}</div>
       <div class="speeds">
@@ -426,12 +426,16 @@ function renderPlayerBits(p) {
   play.textContent = p.playing ? '❚❚' : '▶';
   const sl = $('#slider'); if (sl) sl.value = p.i;
   const tel = $('#tel'); if (tel) tel.textContent = mmss(p.el(p.i));
-  const tl = $('#tleft'); if (tl) tl.textContent = '-' + mmss(Math.max(0, p.total / p.rate - p.el(p.i)));
+  const tl = $('#tleft'); if (tl) tl.textContent = mmss(p.total / p.rate);
   const rd = $('#reading');
   if (rd) {
     rd.querySelectorAll('.sent.on').forEach(e => e.classList.remove('on'));
     const cur = rd.querySelector(`.sent[data-i="${p.i}"]`);
-    if (cur) { cur.classList.add('on'); cur.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    if (cur) {
+      cur.classList.add('on');
+      const top = cur.offsetTop - rd.clientHeight / 2 + cur.clientHeight / 2;
+      rd.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
   }
   app.querySelectorAll('.chip').forEach(c => {
     const i = +c.dataset.i;
